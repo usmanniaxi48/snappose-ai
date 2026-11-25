@@ -16,6 +16,9 @@ class AppSpacing {
   static const double gutter = 16.0;
   static const double minTouchTarget = 48.0;
 
+  // Splash Component Dimensions
+  static const double splashLogoSize = 72.0;
+
   // Border Radii Values
   static const double radiusSm = 4.0;
   static const double radiusMd = 8.0;

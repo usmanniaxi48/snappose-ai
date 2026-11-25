@@ -5,6 +5,7 @@ class AppColors {
   // Brand & Coral Primary Accent
   static const Color primaryCoral = Color(0xFFFF6B57);
   static const Color primaryCrimson = Color(0xFFAE3123);
+  static const Color primaryFixed = Color(0xFFFFDAD4);
   static const Color onPrimary = Color(0xFFFFFFFF);
   static const Color onPrimaryContainer = Color(0xFF6C0000);
 

@@ -14,12 +14,19 @@ class AppTypography {
         color: color,
       );
 
-  static TextStyle displayMobile({Color? color}) => GoogleFonts.newsreader(
+  static TextStyle displayMobile({
+    Color? color,
+    FontWeight fontWeight = FontWeight.w400,
+  }) =>
+      GoogleFonts.newsreader(
         fontSize: 32,
-        fontWeight: FontWeight.w400,
+        fontWeight: fontWeight,
         height: 40 / 32,
         color: color,
       );
+
+  static TextStyle displayMobileAccent({Color? color}) =>
+      displayMobile(color: color, fontWeight: FontWeight.w600);
 
   static TextStyle headlineLg({Color? color}) => GoogleFonts.newsreader(
         fontSize: 28,

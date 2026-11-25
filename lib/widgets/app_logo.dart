@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import '../core/constants/app_constants.dart';
 import '../core/theme/app_colors.dart';
+import '../core/theme/app_spacing.dart';
 import '../core/theme/app_typography.dart';
 
 /// SnapPose AI Brand Logo
@@ -25,7 +27,7 @@ class AppLogo extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Image.asset(
-          'assets/images/logo.png',
+          AppConstants.logoAssetPath,
           height: height,
           width: width ?? height,
           fit: BoxFit.contain,
@@ -38,21 +40,25 @@ class AppLogo extends StatelessWidget {
                 color: AppColors.primaryCoral,
                 shape: BoxShape.circle,
               ),
-              child: const Icon(Icons.camera_alt_outlined, color: Colors.white, size: 20),
+              child: const Icon(
+                Icons.camera_alt_outlined,
+                color: AppColors.onPrimary,
+                size: 20,
+              ),
             );
           },
         ),
         if (showText) ...[
-          const SizedBox(width: 8),
+          const SizedBox(width: AppSpacing.sm),
           RichText(
             text: TextSpan(
-              text: 'SnapPose ',
+              text: AppConstants.brandPrefix,
               style: AppTypography.headlineSm(
                 color: theme.colorScheme.onSurface,
               ),
               children: [
                 TextSpan(
-                  text: 'AI',
+                  text: AppConstants.brandSuffix,
                   style: AppTypography.headlineSm(
                     color: AppColors.primaryCoral,
                   ),
