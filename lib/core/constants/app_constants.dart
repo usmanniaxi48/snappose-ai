@@ -85,4 +85,20 @@ class AppConstants {
   static const String continueWithGoogleLabel = 'Continue with Google';
   static const String newHerePromptLabel = 'New here?';
   static const String createAccountLinkLabel = 'Create account';
+
+  // Create Account Screen (MIM-13)
+  static const String createAccountHeadline = 'Create your account';
+  static const String createAccountSubtitle = 'Pose better and post faster.';
+  static const String fullNameFieldLabel = 'Full name';
+  static const String fullNameFieldHint = 'e.g. Jane Doe';
+  static const String createPasswordFieldHint = 'Create a password';
+  static const String confirmPasswordFieldLabel = 'Confirm password';
+  static const String confirmPasswordFieldHint = 'Re-enter password';
+  static const String termsCheckboxLabel = 'I agree to the ';
+  static const String termsLinkLabel = 'Terms';
+  static const String termsAndLabel = ' and ';
+  static const String privacyLinkLabel = 'Privacy notice';
+  static const String createAccountButtonLabel = 'Create account';
+  static const String alreadyHaveAccountPrompt = 'Already have an account?';
+  static const String signInLinkLabel = 'Sign in';
 }
