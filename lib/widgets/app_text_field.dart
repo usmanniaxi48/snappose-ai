@@ -7,6 +7,7 @@ import '../core/theme/app_typography.dart';
 class AppTextField extends StatefulWidget {
   final TextEditingController? controller;
   final String? labelText;
+  final Widget? labelTrailing;
   final String? hintText;
   final String? helperText;
   final String? errorText;
@@ -25,6 +26,7 @@ class AppTextField extends StatefulWidget {
     super.key,
     this.controller,
     this.labelText,
+    this.labelTrailing,
     this.hintText,
     this.helperText,
     this.errorText,
@@ -83,10 +85,17 @@ class _AppTextFieldState extends State<AppTextField> {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        if (widget.labelText != null) ...[
-          Text(
-            widget.labelText!,
-            style: AppTypography.labelMd(color: theme.colorScheme.onSurface),
+        if (widget.labelText != null || widget.labelTrailing != null) ...[
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              if (widget.labelText != null)
+                Text(
+                  widget.labelText!,
+                  style: AppTypography.labelMd(color: theme.colorScheme.onSurface),
+                ),
+              if (widget.labelTrailing != null) widget.labelTrailing!,
+            ],
           ),
           const SizedBox(height: AppSpacing.xs),
         ],

@@ -60,4 +60,11 @@ class AppColors {
   static const Color guideCardShadow = Color(0x47000000);
   static const Color guideTagBlueBg = Color(0xFFEFF6FF);
   static const Color guideTagBlueText = Color(0xFF2563EB);
+
+  // Subtle Elevation & Brand Provider Accents
+  static const Color subtleCardShadow = Color(0x1414202B);
+  static const Color googleBlue = Color(0xFF4285F4);
+  static const Color googleGreen = Color(0xFF34A853);
+  static const Color googleYellow = Color(0xFFFBBC05);
+  static const Color googleRed = Color(0xFFEA4335);
 }

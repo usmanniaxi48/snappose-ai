@@ -69,4 +69,20 @@ class AppConstants {
 
   static String guideStepLabel(int stepNumber) =>
       '$guideStepPrefix $stepNumber $guideStepConnector $guideTotalSteps';
+
+  // Sign In Screen (MIM-12)
+  static const String signInWelcomeTitle = 'Welcome back';
+  static const String signInSubtitle = 'Sign in to continue posing.';
+  static const String signInTabLabel = 'Sign in';
+  static const String createAccountTabLabel = 'Create account';
+  static const String emailFieldLabel = 'Email';
+  static const String emailFieldHint = 'you@example.com';
+  static const String passwordFieldLabel = 'Password';
+  static const String passwordFieldHint = 'Enter your password';
+  static const String forgotPasswordLabel = 'Forgot password?';
+  static const String signInButtonLabel = 'Sign in';
+  static const String authOrDividerLabel = 'OR';
+  static const String continueWithGoogleLabel = 'Continue with Google';
+  static const String newHerePromptLabel = 'New here?';
+  static const String createAccountLinkLabel = 'Create account';
 }

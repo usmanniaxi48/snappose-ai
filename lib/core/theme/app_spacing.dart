@@ -42,6 +42,12 @@ class AppSpacing {
   static const double guideTooltipLeftBeakOffset = 44.0;
   static const double guideHeaderTopPadding = 12.0;
 
+  // Auth Screen Dimensions
+  static const double authEmblemContainerSize = 60.0;
+  static const double authEmblemLogoSize = 44.0;
+  static const double authGoogleIconSize = 18.0;
+  static const double authDividerThickness = 1.0;
+
   // Border Radii Values
   static const double radiusSm = 4.0;
   static const double radiusMd = 8.0;
