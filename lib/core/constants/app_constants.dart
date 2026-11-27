@@ -15,4 +15,58 @@ class AppConstants {
   // Timings
   static const Duration splashDuration = Duration(seconds: 2);
   static const Duration splashTransitionDuration = Duration(milliseconds: 300);
+
+  // Guide Walkthrough (MIM-11)
+  static const int guideTotalSteps = 4;
+  static const String guideStepPrefix = 'Step';
+  static const String guideStepConnector = 'of';
+  static const String guideSkipLabel = 'Skip';
+  static const String guideNextLabel = 'Next';
+  static const String guideGotItLabel = 'Got it';
+
+  static const String guidePoseTitle = 'Follow the pose';
+  static const String guidePoseDescription =
+      'Match the outline to get the shot.';
+
+  static const String guideShutterTitle = 'Take the photo';
+  static const String guideShutterDescription = 'Tap when your pose lines up.';
+
+  static const String guideSaveTitle = 'Save your photo';
+  static const String guideSaveDescription =
+      'Keep it in your gallery with one tap.';
+
+  static const String guideShareTitle = 'Share in one tap';
+  static const String guideShareDescription =
+      'Send your caption and hashtags to your favourite app.';
+
+  // Guide Walkthrough Mock Background Context
+  static const String guideYourPhotoTitle = 'Your photo';
+  static const String guideSavedBannerText = 'Photo saved to gallery';
+  static const String guideSaveActionLabel = 'Save';
+  static const String guideEditPromptActionLabel = 'Edit prompt';
+  static const String guideDiscardActionLabel = 'Discard';
+  static const String guideWriteCaptionTitle = 'Write caption';
+  static const String guideCaptionCountHint = '13 of 20 left';
+  static const String guidePromptInputHint = 'Add a prompt hint...';
+  static const String guidePlatformHeading = 'PLATFORM';
+  static const String guideToneHeading = 'TONE';
+  static const String guideShareOptionsHeading = 'SHARE OPTIONS';
+  static const String guidePlatformInstagram = 'Instagram';
+  static const String guidePlatformTikTok = 'TikTok';
+  static const String guidePlatformLinkedIn = 'LinkedIn';
+  static const String guidePlatformFacebook = 'Facebook';
+  static const String guideToneCasual = 'Casual';
+  static const String guideToneProfessional = 'Professional';
+  static const String guideToneFunny = 'Funny';
+  static const String guideToneAesthetic = 'Aesthetic';
+  static const String guideSampleCaption =
+      'Chasing the last bit of golden hour light before the city slows down.';
+  static const String guideSampleHashtagGoldenHour = '#GoldenHour';
+  static const String guideSampleHashtagCityStrolls = '#CityStrolls';
+  static const String guideSampleHashtagWeekend = '#WeekendMood';
+  static const String guideIncludeCaptionLabel = 'Include caption';
+  static const String guideIncludeHashtagsLabel = 'Include hashtags';
+
+  static String guideStepLabel(int stepNumber) =>
+      '$guideStepPrefix $stepNumber $guideStepConnector $guideTotalSteps';
 }

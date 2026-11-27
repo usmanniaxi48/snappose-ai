@@ -50,4 +50,14 @@ class AppColors {
   static const Color neonAqua = Color(0xFF3DE8C8);
   static const Color electricViolet = Color(0xFF7C5CFF);
   static const Color kineticPink = Color(0xFFFF5CAA);
+
+  // Guide Walkthrough Overlay & Spotlight Palette
+  static const Color guideBackdropTop = Color(0xFF191C20);
+  static const Color guideBackdropBottom = Color(0xFF111417);
+  static const Color guideScrimDark = Color(0xCC0A0F14);
+  static const Color guideScrimHeavy = Color(0xD90B0F19);
+  static const Color guideStepMutedText = Color(0xFFD4D4D8);
+  static const Color guideCardShadow = Color(0x47000000);
+  static const Color guideTagBlueBg = Color(0xFFEFF6FF);
+  static const Color guideTagBlueText = Color(0xFF2563EB);
 }
