@@ -3,9 +3,9 @@ import 'package:flutter/material.dart';
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_spacing.dart';
 import '../core/theme/app_typography.dart';
+import 'edit_with_prompt_screen.dart';
+import 'write_caption_screen.dart';
 
-/// Your Photo Screen (MIM-16)
-/// Matches the Stitch "Your photo" layout: photo preview and actions.
 class YourPhotoScreen extends StatefulWidget {
   final VoidCallback? onEditPrompt;
   final VoidCallback? onWriteCaption;
@@ -23,6 +23,16 @@ class _YourPhotoScreenState extends State<YourPhotoScreen> {
     setState(() => _saved = true);
     ScaffoldMessenger.of(context)
         .showSnackBar(const SnackBar(content: Text('Photo saved to gallery')));
+  }
+
+  void _openEditPrompt() {
+    Navigator.of(context)
+        .push(MaterialPageRoute(builder: (_) => const EditWithPromptScreen()));
+  }
+
+  void _openWriteCaption() {
+    Navigator.of(context)
+        .push(MaterialPageRoute(builder: (_) => const WriteCaptionScreen()));
   }
 
   @override
@@ -81,12 +91,12 @@ class _YourPhotoScreenState extends State<YourPhotoScreen> {
                   _ActionButton(
                     icon: Icons.auto_fix_high_rounded,
                     label: 'Edit prompt',
-                    onTap: widget.onEditPrompt ?? () {},
+                    onTap: widget.onEditPrompt ?? _openEditPrompt,
                   ),
                   _ActionButton(
                     icon: Icons.edit_note_rounded,
                     label: 'Write caption',
-                    onTap: widget.onWriteCaption ?? () {},
+                    onTap: widget.onWriteCaption ?? _openWriteCaption,
                   ),
                   _ActionButton(
                     icon: Icons.delete_outline_rounded,

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'core/constants/app_constants.dart';
 import 'core/theme/app_theme.dart';
 import 'screens/app_shell.dart';
+import 'screens/create_account_screen.dart';
 import 'screens/forgot_password_screen.dart';
 import 'screens/sign_in_screen.dart';
 import 'screens/splash_screen.dart';
@@ -77,8 +78,6 @@ class _SnapPoseAppState extends State<SnapPoseApp> {
   }
 }
 
-/// Shows the Sign in screen and opens Forgot password from it.
-/// Mock rule for now: any non-empty email and password signs in.
 class _AuthGate extends StatelessWidget {
   final VoidCallback onSignedIn;
 
@@ -94,9 +93,26 @@ class _AuthGate extends StatelessWidget {
         }
         return isValid;
       },
+      onGoogleSignIn: onSignedIn,
       onForgotPasswordTap: () {
         Navigator.of(context)
             .push(MaterialPageRoute(builder: (_) => ForgotPasswordScreen()));
+      },
+      onCreateAccountTap: () {
+        Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (routeContext) => CreateAccountScreen(
+              onCreateAccount: (name, email, password) {
+                final isValid =
+                    name.isNotEmpty && email.isNotEmpty && password.isNotEmpty;
+                if (!isValid) return;
+                Navigator.of(routeContext).popUntil((route) => route.isFirst);
+                onSignedIn();
+              },
+              onSignInTap: () => Navigator.of(routeContext).pop(),
+            ),
+          ),
+        );
       },
     );
   }
