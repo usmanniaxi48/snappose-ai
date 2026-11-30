@@ -7,9 +7,11 @@ import 'your_photo_screen.dart';
 
 /// Camera Screen (MIM-24)
 /// Matches the Stitch "Camera" layout: dark full screen, pose outline,
-/// guidance pill and ring shutter. No bottom navigation.
+/// guidance pill and ring shutter. The bottom navigation is handled by AppShell.
 class CameraScreen extends StatelessWidget {
-  const CameraScreen({super.key});
+  final VoidCallback? onGalleryTap;
+
+  const CameraScreen({super.key, this.onGalleryTap});
 
   void _takePhoto(BuildContext context) {
     Navigator.of(context)
@@ -97,7 +99,7 @@ class CameraScreen extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
                       IconButton(
-                        onPressed: () {},
+                        onPressed: onGalleryTap ?? () {},
                         icon: const Icon(
                           Icons.photo_library_outlined,
                           color: Colors.white,
