@@ -3,6 +3,10 @@ import 'package:flutter/material.dart';
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_spacing.dart';
 import '../core/theme/app_typography.dart';
+import 'change_password_screen.dart';
+import 'edit_email_screen.dart';
+
+const String _profileEmail = 'memoona@example.com';
 
 enum _ThemeChoice { system, light, dark }
 
@@ -27,6 +31,10 @@ ThemeMode _modeFromChoice(_ThemeChoice choice) {
     case _ThemeChoice.light:
       return ThemeMode.light;
   }
+}
+
+void _openScreen(BuildContext context, Widget screen) {
+  Navigator.of(context).push(MaterialPageRoute(builder: (_) => screen));
 }
 
 /// Profile Screen (MIM-20)
@@ -85,12 +93,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   _SettingsRow(
                     icon: Icons.mail_outline_rounded,
                     label: 'Email address',
-                    onTap: () {},
+                    onTap: () => _openScreen(
+                      context,
+                      const EditEmailScreen(currentEmail: _profileEmail),
+                    ),
                   ),
                   _SettingsRow(
                     icon: Icons.lock_reset_rounded,
                     label: 'Change password',
-                    onTap: () {},
+                    onTap: () =>
+                        _openScreen(context, const ChangePasswordScreen()),
                   ),
                 ],
               ),
@@ -260,7 +272,7 @@ class _ProfileHeaderCard extends StatelessWidget {
                 ),
                 const SizedBox(height: AppSpacing.xs),
                 Text(
-                  'memoona@example.com',
+                  _profileEmail,
                   style: AppTypography.bodyMd(
                     color: AppColors.lightTextPrimary.withValues(alpha: 0.7),
                   ),
