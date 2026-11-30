@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:snappose_ai/core/constants/app_constants.dart';
 import 'package:snappose_ai/main.dart';
@@ -9,21 +10,22 @@ void main() {
     await tester.pumpWidget(const SnapPoseApp());
     await tester.pump();
 
-    // Verify Splash screen content is displayed first
     expect(find.text(AppConstants.brandWordmark), findsOneWidget);
     expect(find.text(AppConstants.brandSuffix), findsOneWidget);
     expect(find.text(AppConstants.appTagline), findsOneWidget);
 
-    // Advance past the splash duration to open AppShell
     await tester.pump(AppConstants.splashDuration);
     await tester.pumpAndSettle();
 
-    // Verify navigation tabs exist
-    expect(find.text('Camera'), findsWidgets);
-    expect(find.text('Gallery'), findsOneWidget);
-    expect(find.text('Profile'), findsOneWidget);
+    // Camera tab opens first and hides the bottom navigation
+    expect(find.text('Move slightly left'), findsOneWidget);
+    expect(find.byType(BottomNavigationBar), findsNothing);
 
-    // Switch to Profile tab
+    // Gallery button on the camera opens the Gallery tab with navigation
+    await tester.tap(find.byIcon(Icons.photo_library_outlined).first);
+    await tester.pumpAndSettle();
+    expect(find.byType(BottomNavigationBar), findsOneWidget);
+
     await tester.tap(find.text('Profile'));
     await tester.pumpAndSettle();
 
