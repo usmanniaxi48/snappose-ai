@@ -1,11 +1,17 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+
 import '../core/constants/app_constants.dart';
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_spacing.dart';
 import '../core/theme/app_typography.dart';
 import '../widgets/widgets.dart';
 
-/// Sign In Screen (MIM-12)
+const int _maxFailedAttempts = 4;
+const int _lockoutSeconds = 300;
+
+/// Sign In Screen (MIM-12, lockout MIM-14)
 /// Matches the Stitch "Sign In" layout using theme tokens and shared widgets.
 class SignInScreen extends StatefulWidget {
   final void Function(String email, String password)? onSignIn;
@@ -29,18 +35,65 @@ class _SignInScreenState extends State<SignInScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
 
+  int _failedAttempts = 0;
+  int _secondsLeft = 0;
+  Timer? _lockTimer;
+
+  bool get _isLocked => _secondsLeft > 0;
+
   @override
   void dispose() {
+    _lockTimer?.cancel();
     _emailController.dispose();
     _passwordController.dispose();
     super.dispose();
   }
 
   void _handleSignIn() {
+    if (_isLocked) return;
+
     widget.onSignIn?.call(
       _emailController.text.trim(),
       _passwordController.text,
     );
+    _registerFailedAttempt();
+  }
+
+  void _registerFailedAttempt() {
+    _failedAttempts++;
+    if (_failedAttempts >= _maxFailedAttempts) {
+      _startLockout();
+    }
+  }
+
+  void _startLockout() {
+    _lockTimer?.cancel();
+    setState(() {
+      _secondsLeft = _lockoutSeconds;
+    });
+    _lockTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (!mounted) {
+        timer.cancel();
+        return;
+      }
+      if (_secondsLeft <= 1) {
+        timer.cancel();
+        setState(() {
+          _secondsLeft = 0;
+          _failedAttempts = 0;
+        });
+        return;
+      }
+      setState(() {
+        _secondsLeft--;
+      });
+    });
+  }
+
+  String _formatCountdown(int totalSeconds) {
+    final minutes = (totalSeconds ~/ 60).toString().padLeft(2, '0');
+    final seconds = (totalSeconds % 60).toString().padLeft(2, '0');
+    return '$minutes:$seconds';
   }
 
   @override
@@ -111,13 +164,20 @@ class _SignInScreenState extends State<SignInScreen> {
                 ),
                 onSubmitted: (_) => _handleSignIn(),
               ),
-              const SizedBox(height: AppSpacing.lg),
+              const SizedBox(height: AppSpacing.md),
+              if (_isLocked) ...[
+                _LockoutBanner(
+                  message:
+                      'Too many attempts. Try again in ${_formatCountdown(_secondsLeft)}.',
+                ),
+                const SizedBox(height: AppSpacing.md),
+              ],
               PrimaryButton(
                 text: AppConstants.signInButtonLabel,
                 height: AppSpacing.minTouchTarget,
                 backgroundColor: AppColors.primaryCoral,
                 textColor: AppColors.onPrimary,
-                onPressed: _handleSignIn,
+                onPressed: _isLocked ? null : _handleSignIn,
               ),
               const SizedBox(height: AppSpacing.lg),
               _OrDivider(labelColor: secondaryTextColor),
@@ -139,6 +199,45 @@ class _SignInScreenState extends State<SignInScreen> {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _LockoutBanner extends StatelessWidget {
+  final String message;
+
+  const _LockoutBanner({required this.message});
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.md,
+        vertical: AppSpacing.sm,
+      ),
+      decoration: BoxDecoration(
+        color: scheme.errorContainer,
+        borderRadius: AppSpacing.roundedCard,
+      ),
+      child: Row(
+        children: [
+          Icon(
+            Icons.access_time_rounded,
+            size: AppSpacing.guideIconMd,
+            color: scheme.onErrorContainer,
+          ),
+          const SizedBox(width: AppSpacing.sm),
+          Expanded(
+            child: Text(
+              message,
+              style: AppTypography.bodyMd(color: scheme.onErrorContainer),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -236,10 +335,7 @@ class _SignInFooter extends StatelessWidget {
   final Color promptColor;
   final VoidCallback? onCreateAccountTap;
 
-  const _SignInFooter({
-    required this.promptColor,
-    this.onCreateAccountTap,
-  });
+  const _SignInFooter({required this.promptColor, this.onCreateAccountTap});
 
   @override
   Widget build(BuildContext context) {
