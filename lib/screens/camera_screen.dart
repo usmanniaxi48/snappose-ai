@@ -1,189 +1,145 @@
 import 'package:flutter/material.dart';
+
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_spacing.dart';
 import '../core/theme/app_typography.dart';
-import '../widgets/widgets.dart';
+import 'your_photo_screen.dart';
 
-/// Camera Screen Placeholder
-/// Emulates the editorial viewfinder, pose guide HUD, and concentric capture trigger
+/// Camera Screen (MIM-24)
+/// Matches the Stitch "Camera" layout: dark full screen, pose outline,
+/// guidance pill and ring shutter. No bottom navigation.
 class CameraScreen extends StatelessWidget {
   const CameraScreen({super.key});
 
+  void _takePhoto(BuildContext context) {
+    Navigator.of(context)
+        .push(MaterialPageRoute(builder: (_) => YourPhotoScreen()));
+  }
+
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-
     return Scaffold(
-      appBar: AppBar(
-        title: const AppLogo(height: 32),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.flash_off_outlined),
-            onPressed: () {},
-            tooltip: 'Flash',
+      backgroundColor: Colors.black,
+      body: Stack(
+        children: [
+          Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Colors.grey.shade900, Colors.black],
+                ),
+              ),
+            ),
           ),
-          IconButton(
-            icon: const Icon(Icons.flip_camera_ios_outlined),
-            onPressed: () {},
-            tooltip: 'Flip Camera',
+          Positioned.fill(
+            child: Center(
+              child: Icon(
+                Icons.accessibility_new_rounded,
+                size: 260,
+                color: Colors.white.withValues(alpha: 0.25),
+              ),
+            ),
           ),
-        ],
-      ),
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.screenMargin),
-          child: Column(
-            children: [
-              // Viewfinder Mock Container
-              Expanded(
-                child: Container(
-                  width: double.infinity,
-                  decoration: BoxDecoration(
-                    color: isDark ? AppColors.darkSurfaceContainer : AppColors.lightSurfaceContainerLow,
-                    borderRadius: AppSpacing.roundedCard,
-                    border: Border.all(
-                      color: theme.colorScheme.outlineVariant,
-                      width: 1,
-                    ),
+          SafeArea(
+            child: Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.md,
+                    vertical: AppSpacing.sm,
                   ),
-                  child: Stack(
-                    alignment: Alignment.center,
+                  child: Row(
                     children: [
-                      // Viewfinder Grid / Guide Lines
-                      Column(
-                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                        children: [
-                          Divider(color: Colors.white.withValues(alpha: 0.15), height: 1),
-                          Divider(color: Colors.white.withValues(alpha: 0.15), height: 1),
-                        ],
+                      IconButton(
+                        onPressed: () => Navigator.maybePop(context),
+                        icon: const Icon(
+                          Icons.close_rounded,
+                          color: Colors.white,
+                        ),
                       ),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                        children: [
-                          VerticalDivider(color: Colors.white.withValues(alpha: 0.15), width: 1),
-                          VerticalDivider(color: Colors.white.withValues(alpha: 0.15), width: 1),
-                        ],
+                      const Spacer(),
+                      const Icon(Icons.flash_off_rounded, color: Colors.white),
+                    ],
+                  ),
+                ),
+                const Spacer(),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.md,
+                    vertical: AppSpacing.sm,
+                  ),
+                  decoration: BoxDecoration(
+                    color: Colors.black.withValues(alpha: 0.6),
+                    borderRadius: AppSpacing.roundedPill,
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(
+                        Icons.arrow_back_rounded,
+                        color: AppColors.primaryCoral,
+                        size: AppSpacing.guideIconMd,
                       ),
-                      // Pose Guide Wireframe Placeholder
-                      Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(
-                            Icons.accessibility_new_rounded,
-                            size: 140,
-                            color: AppColors.primaryCoral.withValues(alpha: 0.7),
-                          ),
-                          const SizedBox(height: AppSpacing.sm),
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.xs),
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: AppSpacing.roundedPill,
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.black.withValues(alpha: 0.08),
-                                  blurRadius: 16,
-                                  offset: const Offset(0, 4),
-                                ),
-                              ],
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Container(
-                                  width: 8,
-                                  height: 8,
-                                  decoration: const BoxDecoration(
-                                    color: AppColors.success,
-                                    shape: BoxShape.circle,
-                                  ),
-                                ),
-                                const SizedBox(width: AppSpacing.xs),
-                                Text(
-                                  'Tilt chin down 5°',
-                                  style: AppTypography.annotation(color: AppColors.lightTextPrimary),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
+                      const SizedBox(width: AppSpacing.sm),
+                      Text(
+                        'Move slightly left',
+                        style: AppTypography.bodyMd(color: Colors.white),
                       ),
-                      // Floating Telemetry Chip (Top Left)
-                      Positioned(
-                        top: AppSpacing.md,
-                        left: AppSpacing.md,
+                    ],
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.lg),
+                Padding(
+                  padding: const EdgeInsets.only(bottom: AppSpacing.lg),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      IconButton(
+                        onPressed: () {},
+                        icon: const Icon(
+                          Icons.photo_library_outlined,
+                          color: Colors.white,
+                          size: 28,
+                        ),
+                      ),
+                      GestureDetector(
+                        onTap: () => _takePhoto(context),
                         child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: AppSpacing.xs),
+                          width: 76,
+                          height: 76,
                           decoration: BoxDecoration(
-                            color: Colors.black.withValues(alpha: 0.45),
-                            borderRadius: AppSpacing.roundedSm,
+                            shape: BoxShape.circle,
+                            border: Border.all(color: Colors.white, width: 4),
                           ),
-                          child: Text(
-                            '50mm • f/1.8 • 1/250s',
-                            style: AppTypography.labelSm(color: Colors.white),
+                          child: Center(
+                            child: Container(
+                              width: 60,
+                              height: 60,
+                              decoration: const BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: AppColors.primaryCoral,
+                              ),
+                            ),
                           ),
+                        ),
+                      ),
+                      IconButton(
+                        onPressed: () {},
+                        icon: const Icon(
+                          Icons.cameraswitch_outlined,
+                          color: Colors.white,
+                          size: 28,
                         ),
                       ),
                     ],
                   ),
                 ),
-              ),
-              const SizedBox(height: AppSpacing.lg),
-              // Camera Control Deck
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  // Preset Pose Carousel Trigger
-                  IconButton(
-                    iconSize: 28,
-                    icon: const Icon(Icons.collections_bookmark_outlined),
-                    onPressed: () {},
-                    tooltip: 'Pose Presets',
-                  ),
-                  // Concentric Physical-Feel Shutter Button
-                  GestureDetector(
-                    onTap: () {},
-                    child: Container(
-                      width: 80,
-                      height: 80,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        border: Border.all(
-                          color: isDark ? Colors.white : AppColors.lightTextPrimary,
-                          width: 3.5,
-                        ),
-                      ),
-                      alignment: Alignment.center,
-                      child: Container(
-                        width: 64,
-                        height: 64,
-                        decoration: const BoxDecoration(
-                          color: AppColors.primaryCoral,
-                          shape: BoxShape.circle,
-                        ),
-                        child: const Icon(
-                          Icons.camera_rounded,
-                          color: Colors.white,
-                          size: 30,
-                        ),
-                      ),
-                    ),
-                  ),
-                  // Lighting & AI Assistant Options
-                  IconButton(
-                    iconSize: 28,
-                    icon: const Icon(Icons.auto_awesome_outlined),
-                    onPressed: () {},
-                    tooltip: 'AI Pose Guidance',
-                  ),
-                ],
-              ),
-              const SizedBox(height: AppSpacing.md),
-            ],
+              ],
+            ),
           ),
-        ),
+        ],
       ),
     );
   }
