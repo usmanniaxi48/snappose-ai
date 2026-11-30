@@ -4,6 +4,7 @@ import '../core/theme/app_colors.dart';
 import '../core/theme/app_spacing.dart';
 import '../core/theme/app_typography.dart';
 import '../widgets/widgets.dart';
+import 'forgot_password_screen.dart';
 
 /// Edit Email Screen (MIM-21)
 /// Matches the Stitch "Edit Email" layout using theme tokens and shared widgets.
@@ -33,7 +34,7 @@ class _EditEmailScreenState extends State<EditEmailScreen> {
     super.dispose();
   }
 
-  void _handleSave() {
+  void _handleSend() {
     final newEmail = _newEmailController.text.trim();
     final isValid = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(newEmail);
 
@@ -49,8 +50,13 @@ class _EditEmailScreenState extends State<EditEmailScreen> {
     setState(() => _errorText = null);
     widget.onSave?.call(newEmail);
     ScaffoldMessenger.of(context)
-        .showSnackBar(const SnackBar(content: Text('Email updated')));
+        .showSnackBar(const SnackBar(content: Text('Verification link sent')));
     Navigator.maybePop(context);
+  }
+
+  void _openForgotPassword() {
+    Navigator.of(context)
+        .push(MaterialPageRoute(builder: (_) => ForgotPasswordScreen()));
   }
 
   @override
@@ -75,6 +81,16 @@ class _EditEmailScreenState extends State<EditEmailScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              Text(
+                'Change email',
+                style: AppTypography.titleMd(color: scheme.onSurface),
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              Text(
+                'We will send a verification link to your new email.',
+                style: AppTypography.bodyMd(color: secondaryTextColor),
+              ),
+              const SizedBox(height: AppSpacing.lg),
               Container(
                 padding: const EdgeInsets.all(AppSpacing.md),
                 decoration: BoxDecoration(
@@ -100,7 +116,7 @@ class _EditEmailScreenState extends State<EditEmailScreen> {
               AppTextField(
                 controller: _newEmailController,
                 labelText: 'New email',
-                hintText: 'you@example.com',
+                hintText: 'new.email@example.com',
                 keyboardType: TextInputType.emailAddress,
                 textInputAction: TextInputAction.next,
                 prefixIcon: Icon(
@@ -112,8 +128,21 @@ class _EditEmailScreenState extends State<EditEmailScreen> {
               const SizedBox(height: AppSpacing.md),
               AppTextField(
                 controller: _passwordController,
-                labelText: 'Current password',
-                hintText: 'Enter your password',
+                labelText: 'Password',
+                labelTrailing: InkWell(
+                  onTap: _openForgotPassword,
+                  borderRadius: AppSpacing.roundedSm,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.xs,
+                    ),
+                    child: Text(
+                      'Forgot?',
+                      style: AppTypography.labelSm(color: secondaryTextColor),
+                    ),
+                  ),
+                ),
+                hintText: 'Enter your password to confirm.',
                 isPassword: true,
                 textInputAction: TextInputAction.done,
                 prefixIcon: Icon(
@@ -121,7 +150,7 @@ class _EditEmailScreenState extends State<EditEmailScreen> {
                   size: AppSpacing.guideIconMd,
                   color: secondaryTextColor,
                 ),
-                onSubmitted: (_) => _handleSave(),
+                onSubmitted: (_) => _handleSend(),
               ),
               if (_errorText != null) ...[
                 const SizedBox(height: AppSpacing.sm),
@@ -132,11 +161,11 @@ class _EditEmailScreenState extends State<EditEmailScreen> {
               ],
               const SizedBox(height: AppSpacing.lg),
               PrimaryButton(
-                text: 'Save email',
+                text: 'Send verification link',
                 height: AppSpacing.minTouchTarget,
                 backgroundColor: AppColors.primaryCoral,
                 textColor: AppColors.onPrimary,
-                onPressed: _handleSave,
+                onPressed: _handleSend,
               ),
               const SizedBox(height: AppSpacing.sm),
               TextButton(
