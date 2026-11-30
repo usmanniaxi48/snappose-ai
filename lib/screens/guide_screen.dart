@@ -1,5 +1,7 @@
 import 'dart:ui';
+
 import 'package:flutter/material.dart';
+
 import '../core/constants/app_constants.dart';
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_spacing.dart';
@@ -12,11 +14,7 @@ class GuideScreen extends StatefulWidget {
   final VoidCallback? onCompleted;
   final VoidCallback? onSkip;
 
-  const GuideScreen({
-    super.key,
-    this.onCompleted,
-    this.onSkip,
-  });
+  const GuideScreen({super.key, this.onCompleted, this.onSkip});
 
   @override
   State<GuideScreen> createState() => _GuideScreenState();
@@ -67,13 +65,8 @@ class _GuideScreenState extends State<GuideScreen> {
               ),
               child: Column(
                 children: [
-                  _GuideHeader(
-                    stepIndex: _stepIndex,
-                    onSkip: _handleSkip,
-                  ),
-                  Expanded(
-                    child: _GuideStepBody(stepIndex: _stepIndex),
-                  ),
+                  _GuideHeader(stepIndex: _stepIndex, onSkip: _handleSkip),
+                  Expanded(child: _GuideStepBody(stepIndex: _stepIndex)),
                   Padding(
                     padding: const EdgeInsets.only(bottom: AppSpacing.lg),
                     child: PrimaryButton(
@@ -99,10 +92,7 @@ class _GuideHeader extends StatelessWidget {
   final int stepIndex;
   final VoidCallback onSkip;
 
-  const _GuideHeader({
-    required this.stepIndex,
-    required this.onSkip,
-  });
+  const _GuideHeader({required this.stepIndex, required this.onSkip});
 
   @override
   Widget build(BuildContext context) {
@@ -388,13 +378,13 @@ class _SpotlightSaveButton extends StatelessWidget {
 class _SpotlightShareBar extends StatelessWidget {
   const _SpotlightShareBar();
 
-  static const List<IconData> _shareIcons = [
-    Icons.camera_alt_outlined,
-    Icons.music_note_rounded,
-    Icons.work_outline_rounded,
-    Icons.public_rounded,
-    Icons.chat_bubble_outline_rounded,
-    Icons.more_horiz_rounded,
+  static const List<({IconData icon, String label})> _shareOptions = [
+    (icon: Icons.camera_alt_outlined, label: 'Insta'),
+    (icon: Icons.music_note_rounded, label: 'TikTok'),
+    (icon: Icons.work_outline_rounded, label: 'LinkedIn'),
+    (icon: Icons.public_rounded, label: 'FB'),
+    (icon: Icons.chat_bubble_outline_rounded, label: 'Chat'),
+    (icon: Icons.more_horiz_rounded, label: 'More'),
   ];
 
   @override
@@ -422,20 +412,30 @@ class _SpotlightShareBar extends StatelessWidget {
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: _shareIcons.map((iconData) {
-          return Container(
-            width: AppSpacing.guideShareIconSize,
-            height: AppSpacing.guideShareIconSize,
-            decoration: BoxDecoration(
-              color: AppColors.lightBackground,
-              shape: BoxShape.circle,
-              border: Border.all(color: AppColors.lightDivider),
-            ),
-            child: Icon(
-              iconData,
-              size: AppSpacing.guideIconMd,
-              color: AppColors.lightTextPrimary,
-            ),
+        children: _shareOptions.map((option) {
+          return Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: AppSpacing.guideShareIconSize,
+                height: AppSpacing.guideShareIconSize,
+                decoration: BoxDecoration(
+                  color: AppColors.lightBackground,
+                  shape: BoxShape.circle,
+                  border: Border.all(color: AppColors.lightDivider),
+                ),
+                child: Icon(
+                  option.icon,
+                  size: AppSpacing.guideIconMd,
+                  color: AppColors.lightTextPrimary,
+                ),
+              ),
+              const SizedBox(height: AppSpacing.xs),
+              Text(
+                option.label,
+                style: AppTypography.labelMd(color: AppColors.lightTextPrimary),
+              ),
+            ],
           );
         }).toList(),
       ),

@@ -35,9 +35,9 @@ class AppConstants {
   static const String guideSaveDescription =
       'Keep it in your gallery with one tap.';
 
-  static const String guideShareTitle = 'Share in one tap';
+  static const String guideShareTitle = 'Instant Dispatch';
   static const String guideShareDescription =
-      'Send your caption and hashtags to your favourite app.';
+      'Share your caption and hashtags in one tap.';
 
   // Guide Walkthrough Mock Background Context
   static const String guideYourPhotoTitle = 'Your photo';
