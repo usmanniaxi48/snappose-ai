@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+
 import 'core/constants/app_constants.dart';
 import 'core/theme/app_theme.dart';
 import 'screens/app_shell.dart';
+import 'screens/forgot_password_screen.dart';
+import 'screens/sign_in_screen.dart';
 import 'screens/splash_screen.dart';
 
 void main() {
@@ -19,6 +22,7 @@ class SnapPoseApp extends StatefulWidget {
 class _SnapPoseAppState extends State<SnapPoseApp> {
   ThemeMode _themeMode = ThemeMode.system;
   bool _showSplash = true;
+  bool _signedIn = false;
 
   void _updateThemeMode(ThemeMode mode) {
     setState(() {
@@ -33,6 +37,30 @@ class _SnapPoseAppState extends State<SnapPoseApp> {
     });
   }
 
+  void _handleSignedIn() {
+    if (!mounted) return;
+    setState(() {
+      _signedIn = true;
+    });
+  }
+
+  Widget _currentScreen() {
+    if (_showSplash) {
+      return SplashScreen(
+        key: const ValueKey('splash'),
+        onCompleted: _completeSplash,
+      );
+    }
+    if (_signedIn) {
+      return AppShell(
+        key: const ValueKey('app_shell'),
+        currentThemeMode: _themeMode,
+        onThemeModeChanged: _updateThemeMode,
+      );
+    }
+    return _AuthGate(key: const ValueKey('auth'), onSignedIn: _handleSignedIn);
+  }
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -43,17 +71,33 @@ class _SnapPoseAppState extends State<SnapPoseApp> {
       themeMode: _themeMode,
       home: AnimatedSwitcher(
         duration: AppConstants.splashTransitionDuration,
-        child: _showSplash
-            ? SplashScreen(
-                key: const ValueKey('splash'),
-                onCompleted: _completeSplash,
-              )
-            : AppShell(
-                key: const ValueKey('app_shell'),
-                currentThemeMode: _themeMode,
-                onThemeModeChanged: _updateThemeMode,
-              ),
+        child: _currentScreen(),
       ),
+    );
+  }
+}
+
+/// Shows the Sign in screen and opens Forgot password from it.
+/// Mock rule for now: any non-empty email and password signs in.
+class _AuthGate extends StatelessWidget {
+  final VoidCallback onSignedIn;
+
+  const _AuthGate({super.key, required this.onSignedIn});
+
+  @override
+  Widget build(BuildContext context) {
+    return SignInScreen(
+      onSignIn: (email, password) {
+        final isValid = email.isNotEmpty && password.isNotEmpty;
+        if (isValid) {
+          onSignedIn();
+        }
+        return isValid;
+      },
+      onForgotPasswordTap: () {
+        Navigator.of(context)
+            .push(MaterialPageRoute(builder: (_) => ForgotPasswordScreen()));
+      },
     );
   }
 }

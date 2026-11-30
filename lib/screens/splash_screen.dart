@@ -1,14 +1,16 @@
 import 'dart:async';
+
 import 'package:flutter/material.dart';
+
 import '../core/constants/app_constants.dart';
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_spacing.dart';
 import '../core/theme/app_typography.dart';
 import '../widgets/widgets.dart';
-import 'app_shell.dart';
 
 /// Splash Screen (MIM-10)
-/// Displays the SnapPose AI brand lockup and transitions to the app shell.
+/// Displays the SnapPose AI brand lockup, then calls onCompleted.
+/// main.dart decides what comes next (Sign in or the app).
 class SplashScreen extends StatefulWidget {
   final Duration duration;
   final VoidCallback? onCompleted;
@@ -34,18 +36,7 @@ class _SplashScreenState extends State<SplashScreen> {
 
   void _handleNavigation() {
     if (!mounted) return;
-    if (widget.onCompleted != null) {
-      widget.onCompleted!();
-      return;
-    }
-    Navigator.of(context).pushReplacement(
-      PageRouteBuilder<void>(
-        pageBuilder: (_, _, _) => const AppShell(),
-        transitionsBuilder: (_, animation, _, child) {
-          return FadeTransition(opacity: animation, child: child);
-        },
-      ),
-    );
+    widget.onCompleted?.call();
   }
 
   @override

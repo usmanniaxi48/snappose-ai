@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:snappose_ai/core/constants/app_constants.dart';
 import 'package:snappose_ai/main.dart';
+import 'package:snappose_ai/widgets/widgets.dart';
 
 void main() {
-  testWidgets('SnapPoseApp shows Splash then navigates to AppShell', (
+  testWidgets('SnapPoseApp shows Splash, then Sign in, then the app', (
     WidgetTester tester,
   ) async {
     await tester.pumpWidget(const SnapPoseApp());
@@ -17,11 +18,21 @@ void main() {
     await tester.pump(AppConstants.splashDuration);
     await tester.pumpAndSettle();
 
-    // Camera tab opens first and hides the bottom navigation
+    expect(find.byType(TextField), findsNWidgets(2));
+    await tester.enterText(find.byType(TextField).at(0), 'memoona@example.com');
+    await tester.enterText(find.byType(TextField).at(1), 'secret123');
+
+    final signInButton = find.widgetWithText(
+      PrimaryButton,
+      AppConstants.signInButtonLabel,
+    );
+    await tester.ensureVisible(signInButton);
+    await tester.tap(signInButton);
+    await tester.pumpAndSettle();
+
     expect(find.text('Move slightly left'), findsOneWidget);
     expect(find.byType(BottomNavigationBar), findsNothing);
 
-    // Gallery button on the camera opens the Gallery tab with navigation
     await tester.tap(find.byIcon(Icons.photo_library_outlined).first);
     await tester.pumpAndSettle();
     expect(find.byType(BottomNavigationBar), findsOneWidget);
