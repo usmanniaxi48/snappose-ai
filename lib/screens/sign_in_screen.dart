@@ -13,8 +13,9 @@ const int _lockoutSeconds = 300;
 
 /// Sign In Screen (MIM-12, lockout MIM-14)
 /// Matches the Stitch "Sign In" layout using theme tokens and shared widgets.
+/// onSignIn returns true when the login succeeds, false when it fails.
 class SignInScreen extends StatefulWidget {
-  final void Function(String email, String password)? onSignIn;
+  final bool Function(String email, String password)? onSignIn;
   final VoidCallback? onGoogleSignIn;
   final VoidCallback? onForgotPasswordTap;
   final VoidCallback? onCreateAccountTap;
@@ -52,11 +53,20 @@ class _SignInScreenState extends State<SignInScreen> {
   void _handleSignIn() {
     if (_isLocked) return;
 
-    widget.onSignIn?.call(
-      _emailController.text.trim(),
-      _passwordController.text,
-    );
-    _registerFailedAttempt();
+    final success =
+        widget.onSignIn?.call(
+          _emailController.text.trim(),
+          _passwordController.text,
+        ) ??
+        false;
+
+    if (success) {
+      setState(() {
+        _failedAttempts = 0;
+      });
+    } else {
+      _registerFailedAttempt();
+    }
   }
 
   void _registerFailedAttempt() {
