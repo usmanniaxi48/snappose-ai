@@ -109,6 +109,10 @@ class _AuthGate extends StatelessWidget {
                 Navigator.of(routeContext).popUntil((route) => route.isFirst);
                 onSignedIn();
               },
+              onGoogleSignIn: () {
+                Navigator.of(routeContext).popUntil((route) => route.isFirst);
+                onSignedIn();
+              },
               onSignInTap: () => Navigator.of(routeContext).pop(),
             ),
           ),

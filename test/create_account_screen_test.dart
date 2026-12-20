@@ -43,11 +43,15 @@ void main() {
 
       // Terms texts are inside a RichText — check text contains them
       expect(find.textContaining(AppConstants.termsLinkLabel), findsOneWidget);
-      expect(find.textContaining(AppConstants.privacyLinkLabel), findsOneWidget);
+      expect(
+        find.textContaining(AppConstants.privacyLinkLabel),
+        findsOneWidget,
+      );
     });
 
-    testWidgets('password show/hide toggle works on password field',
-        (tester) async {
+    testWidgets('password show/hide toggle works on password field', (
+      tester,
+    ) async {
       await tester.pumpWidget(_wrap(const CreateAccountScreen()));
       await tester.pump();
 
@@ -82,14 +86,31 @@ void main() {
 
     testWidgets('onCreateAccount callback fires on button tap', (tester) async {
       bool called = false;
-      await tester.pumpWidget(_wrap(CreateAccountScreen(
-        onCreateAccount: (name, email, password) => called = true,
-      )));
+      await tester.pumpWidget(
+        _wrap(
+          CreateAccountScreen(
+            onCreateAccount: (name, email, password) => called = true,
+          ),
+        ),
+      );
       await tester.pump();
 
-      // "Create account" appears in switcher (index 0) and button (index 1).
-      // The button may be off-screen due to tall content — scroll to it first.
-      final buttonFinder = find.text(AppConstants.createAccountButtonLabel).last;
+      await tester.enterText(find.byType(TextField).at(0), 'Memoona Bibi');
+      await tester.enterText(
+        find.byType(TextField).at(1),
+        'memoona@example.com',
+      );
+      await tester.enterText(find.byType(TextField).at(2), 'Secret#123');
+      await tester.enterText(find.byType(TextField).at(3), 'Secret#123');
+
+      final checkboxFinder = find.byType(Checkbox);
+      await tester.ensureVisible(checkboxFinder);
+      await tester.tap(checkboxFinder, warnIfMissed: false);
+      await tester.pump();
+
+      final buttonFinder = find
+          .text(AppConstants.createAccountButtonLabel)
+          .last;
       await tester.ensureVisible(buttonFinder);
       await tester.pump();
       await tester.tap(buttonFinder, warnIfMissed: false);
@@ -98,11 +119,13 @@ void main() {
       expect(called, isTrue);
     });
 
-    testWidgets('onSignInTap callback fires on footer link tap', (tester) async {
+    testWidgets('onSignInTap callback fires on footer link tap', (
+      tester,
+    ) async {
       bool called = false;
-      await tester.pumpWidget(_wrap(CreateAccountScreen(
-        onSignInTap: () => called = true,
-      )));
+      await tester.pumpWidget(
+        _wrap(CreateAccountScreen(onSignInTap: () => called = true)),
+      );
       await tester.pump();
 
       // "Sign in" appears in switcher (index 0) and footer (index 1).

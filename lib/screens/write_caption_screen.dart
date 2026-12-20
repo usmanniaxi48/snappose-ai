@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_spacing.dart';
 import '../core/theme/app_typography.dart';
+import '../widgets/share_preview_sheet.dart';
 import '../widgets/widgets.dart';
 
 /// Write Caption Screen (MIM-18)
@@ -39,6 +40,15 @@ class _WriteCaptionScreenState extends State<WriteCaptionScreen> {
     '#CityStrolls',
     '#WeekendMood',
   ];
+  static const List<({IconData icon, String label, String name})>
+  _shareOptions = [
+    (icon: Icons.camera_alt_outlined, label: 'Insta', name: 'Instagram'),
+    (icon: Icons.music_note_rounded, label: 'TikTok', name: 'TikTok'),
+    (icon: Icons.work_outline_rounded, label: 'LinkedIn', name: 'LinkedIn'),
+    (icon: Icons.public_rounded, label: 'FB', name: 'Facebook'),
+    (icon: Icons.chat_bubble_outline_rounded, label: 'Chat', name: 'Chat'),
+    (icon: Icons.more_horiz_rounded, label: 'More', name: 'Other apps'),
+  ];
 
   final _hintController = TextEditingController(
     text:
@@ -51,6 +61,7 @@ class _WriteCaptionScreenState extends State<WriteCaptionScreen> {
   int _captionIndex = 0;
   bool _includeCaption = true;
   bool _includeHashtags = true;
+  String? _sharePlatform;
 
   @override
   void initState() {
@@ -88,6 +99,25 @@ class _WriteCaptionScreenState extends State<WriteCaptionScreen> {
         .showSnackBar(const SnackBar(content: Text('Saved to gallery')));
   }
 
+  Future<void> _openSharePreview(
+    IconData icon,
+    String label,
+    String name,
+  ) async {
+    setState(() => _sharePlatform = label);
+    final opened = await showSharePreviewSheet(
+      context,
+      icon: icon,
+      platform: name,
+      caption: _includeCaption ? _captionController.text : null,
+      hashtags: _includeHashtags ? _hashtags : const [],
+    );
+    if (opened == true && mounted) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('Ready to share on $name')));
+    }
+  }
+
   Widget _sectionLabel(String label, Color color) {
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.sm),
@@ -101,21 +131,67 @@ class _WriteCaptionScreenState extends State<WriteCaptionScreen> {
     required ValueChanged<String> onChanged,
     required ColorScheme scheme,
   }) {
-    return Wrap(
-      spacing: AppSpacing.sm,
-      runSpacing: AppSpacing.sm,
-      children: [
-        for (final option in options)
-          ChoiceChip(
-            label: Text(option),
-            selected: selected == option,
-            selectedColor: AppColors.primaryCoral,
-            labelStyle: AppTypography.labelSm(
-              color: selected == option
-                  ? AppColors.onPrimary
-                  : scheme.onSurface,
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: [
+          for (final option in options)
+            Padding(
+              padding: const EdgeInsets.only(right: AppSpacing.sm),
+              child: ChoiceChip(
+                label: Text(option),
+                selected: selected == option,
+                selectedColor: AppColors.primaryCoral,
+                labelStyle: AppTypography.labelSm(
+                  color: selected == option
+                      ? AppColors.onPrimary
+                      : scheme.onSurface,
+                ),
+                onSelected: (_) => onChanged(option),
+              ),
             ),
-            onSelected: (_) => onChanged(option),
+        ],
+      ),
+    );
+  }
+
+  Widget _shareRow(ColorScheme scheme) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        for (final option in _shareOptions)
+          InkWell(
+            onTap: () =>
+                _openSharePreview(option.icon, option.label, option.name),
+            borderRadius: AppSpacing.roundedPill,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: AppSpacing.guideShareIconSize,
+                  height: AppSpacing.guideShareIconSize,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: _sharePlatform == option.label
+                        ? AppColors.primaryCoral
+                        : scheme.surfaceContainerLow,
+                    border: Border.all(color: scheme.outlineVariant),
+                  ),
+                  child: Icon(
+                    option.icon,
+                    size: AppSpacing.guideIconMd,
+                    color: _sharePlatform == option.label
+                        ? AppColors.onPrimary
+                        : scheme.onSurface,
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.xs),
+                Text(
+                  option.label,
+                  style: AppTypography.labelMd(color: scheme.onSurface),
+                ),
+              ],
+            ),
           ),
       ],
     );
@@ -261,6 +337,8 @@ class _WriteCaptionScreenState extends State<WriteCaptionScreen> {
               ),
               const SizedBox(height: AppSpacing.lg),
               _sectionLabel('SHARE TO', scheme.onSurface),
+              _shareRow(scheme),
+              const SizedBox(height: AppSpacing.lg),
               _shareSwitch(
                 label: 'Include caption',
                 value: _includeCaption,

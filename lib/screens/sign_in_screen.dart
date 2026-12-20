@@ -50,15 +50,40 @@ class _SignInScreenState extends State<SignInScreen> {
     super.dispose();
   }
 
+  void _showMessage(String message) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(message),
+        behavior: SnackBarBehavior.floating,
+        duration: const Duration(seconds: 2),
+      ),
+    );
+  }
+
+  bool _isValidEmail(String value) {
+    return RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(value);
+  }
+
   void _handleSignIn() {
     if (_isLocked) return;
 
-    final success =
-        widget.onSignIn?.call(
-          _emailController.text.trim(),
-          _passwordController.text,
-        ) ??
-        false;
+    final email = _emailController.text.trim();
+    final password = _passwordController.text;
+
+    if (email.isEmpty) {
+      _showMessage('Please enter your email');
+      return;
+    }
+    if (!_isValidEmail(email)) {
+      _showMessage('Please enter a valid email address');
+      return;
+    }
+    if (password.isEmpty) {
+      _showMessage('Please enter your password');
+      return;
+    }
+
+    final success = widget.onSignIn?.call(email, password) ?? false;
 
     if (success) {
       setState(() {
@@ -66,6 +91,7 @@ class _SignInScreenState extends State<SignInScreen> {
       });
     } else {
       _registerFailedAttempt();
+      _showMessage('Incorrect email or password');
     }
   }
 

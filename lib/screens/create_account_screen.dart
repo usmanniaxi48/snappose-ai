@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../core/constants/app_constants.dart';
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_spacing.dart';
@@ -8,7 +9,8 @@ import '../widgets/widgets.dart';
 /// Create Account Screen (MIM-13)
 /// Matches the Stitch "Create Account" layout using theme tokens and shared widgets.
 class CreateAccountScreen extends StatefulWidget {
-  final void Function(String name, String email, String password)? onCreateAccount;
+  final void Function(String name, String email, String password)?
+  onCreateAccount;
   final VoidCallback? onGoogleSignIn;
   final VoidCallback? onSignInTap;
 
@@ -39,12 +41,48 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
     super.dispose();
   }
 
-  void _handleCreate() {
-    widget.onCreateAccount?.call(
-      _nameController.text.trim(),
-      _emailController.text.trim(),
-      _passwordController.text,
+  void _showMessage(String message) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(message),
+        behavior: SnackBarBehavior.floating,
+        duration: const Duration(seconds: 2),
+      ),
     );
+  }
+
+  void _handleCreate() {
+    final name = _nameController.text.trim();
+    final email = _emailController.text.trim();
+    final password = _passwordController.text;
+    final confirmPassword = _confirmPasswordController.text;
+
+    if (name.isEmpty) {
+      _showMessage('Please enter your name');
+      return;
+    }
+    if (email.isEmpty) {
+      _showMessage('Please enter your email');
+      return;
+    }
+    if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(email)) {
+      _showMessage('Please enter a valid email address');
+      return;
+    }
+    if (password.length < 8) {
+      _showMessage('Password must be at least 8 characters');
+      return;
+    }
+    if (password != confirmPassword) {
+      _showMessage('Passwords do not match');
+      return;
+    }
+    if (!_termsAccepted) {
+      _showMessage('Please accept the Terms and Privacy notice');
+      return;
+    }
+
+    widget.onCreateAccount?.call(name, email, password);
   }
 
   @override
@@ -331,10 +369,7 @@ class _CreateAccountFooter extends StatelessWidget {
   final Color promptColor;
   final VoidCallback? onSignInTap;
 
-  const _CreateAccountFooter({
-    required this.promptColor,
-    this.onSignInTap,
-  });
+  const _CreateAccountFooter({required this.promptColor, this.onSignInTap});
 
   @override
   Widget build(BuildContext context) {

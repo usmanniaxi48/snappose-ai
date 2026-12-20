@@ -6,7 +6,7 @@ import 'package:snappose_ai/widgets/widgets.dart';
 
 void main() {
   testWidgets(
-    'SnapPoseApp shows Splash, Sign in, camera permission, then the app',
+    'SnapPoseApp shows Splash, Sign in, camera permission, guide, then the app',
     (WidgetTester tester) async {
       await tester.pumpWidget(const SnapPoseApp());
       await tester.pump();
@@ -40,10 +40,16 @@ void main() {
       await tester.tap(allowButton);
       await tester.pumpAndSettle();
 
+      // Guide is shown once after camera permission; skip it.
+      expect(find.text(AppConstants.guideSkipLabel), findsOneWidget);
+      await tester.tap(find.text(AppConstants.guideSkipLabel));
+      await tester.pumpAndSettle();
+
       expect(find.text('Move slightly left'), findsOneWidget);
       expect(find.byType(BottomNavigationBar), findsNothing);
 
-      await tester.tap(find.byIcon(Icons.photo_library_outlined).first);
+      // The top-left close button (tooltip "History") opens the Gallery tab.
+      await tester.tap(find.byTooltip('History'));
       await tester.pumpAndSettle();
       expect(find.byType(BottomNavigationBar), findsOneWidget);
 

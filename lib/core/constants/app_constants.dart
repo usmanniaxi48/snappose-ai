@@ -101,4 +101,9 @@ class AppConstants {
   static const String createAccountButtonLabel = 'Create account';
   static const String alreadyHaveAccountPrompt = 'Already have an account?';
   static const String signInLinkLabel = 'Sign in';
+
+  // Share preview sheet (MIM-25)
+  static const String sharePreviewCancelLabel = 'Cancel';
+  static String sharePreviewTitle(String platform) => 'Share to $platform';
+  static String sharePreviewOpenLabel(String platform) => 'Open $platform';
 }

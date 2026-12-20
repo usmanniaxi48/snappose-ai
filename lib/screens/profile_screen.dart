@@ -213,18 +213,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
               SizedBox(
                 width: double.infinity,
                 height: 52,
-                child: OutlinedButton.icon(
-                  onPressed: () {},
+                child: FilledButton.icon(
+                  onPressed: () {
+                    ScaffoldMessenger.of(
+                      context,
+                    ).showSnackBar(const SnackBar(content: Text('Logged out')));
+                  },
                   icon: const Icon(Icons.logout_rounded),
                   label: Text(
                     'Log out',
-                    style: AppTypography.bodyMd(
-                      color: AppColors.lightTextPrimary,
-                    ),
+                    style: AppTypography.bodyMd(color: AppColors.onPrimary),
                   ),
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: AppColors.lightTextPrimary,
-                    side: const BorderSide(color: AppColors.lightDivider),
+                  style: FilledButton.styleFrom(
+                    backgroundColor: AppColors.primaryCoral,
+                    foregroundColor: AppColors.onPrimary,
                     shape: RoundedRectangleBorder(
                       borderRadius: AppSpacing.roundedPill,
                     ),

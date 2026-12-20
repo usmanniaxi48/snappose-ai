@@ -15,6 +15,11 @@ Finder _signInButton() {
   return find.widgetWithText(PrimaryButton, AppConstants.signInButtonLabel);
 }
 
+Future<void> _fillForm(WidgetTester tester) async {
+  await tester.enterText(find.byType(TextField).at(0), 'memoona@example.com');
+  await tester.enterText(find.byType(TextField).at(1), 'secret123');
+}
+
 Future<void> _tapSignIn(WidgetTester tester) async {
   await tester.ensureVisible(_signInButton());
   await tester.tap(_signInButton());
@@ -25,7 +30,7 @@ void main() {
   testWidgets('shows email and password fields and the sign in button', (
     tester,
   ) async {
-    await _pumpSignIn(tester, onSignIn: (_, __) => true);
+    await _pumpSignIn(tester, onSignIn: (_, _) => true);
 
     expect(find.byType(TextField), findsNWidgets(2));
     expect(_signInButton(), findsOneWidget);
@@ -56,7 +61,8 @@ void main() {
   });
 
   testWidgets('locks sign in after 4 failed attempts', (tester) async {
-    await _pumpSignIn(tester, onSignIn: (_, __) => false);
+    await _pumpSignIn(tester, onSignIn: (_, _) => false);
+    await _fillForm(tester);
 
     for (var i = 0; i < 4; i++) {
       await _tapSignIn(tester);
@@ -71,11 +77,12 @@ void main() {
 
     await _pumpSignIn(
       tester,
-      onSignIn: (_, __) {
+      onSignIn: (_, _) {
         calls++;
         return true;
       },
     );
+    await _fillForm(tester);
 
     for (var i = 0; i < 5; i++) {
       await _tapSignIn(tester);
