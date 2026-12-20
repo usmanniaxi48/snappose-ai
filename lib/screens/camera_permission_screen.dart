@@ -31,13 +31,6 @@ class CameraPermissionScreen extends StatelessWidget {
           ),
           child: Column(
             children: [
-              Align(
-                alignment: Alignment.centerLeft,
-                child: IconButton(
-                  onPressed: () => Navigator.maybePop(context),
-                  icon: const Icon(Icons.arrow_back_rounded),
-                ),
-              ),
               const Spacer(),
               Container(
                 width: 96,

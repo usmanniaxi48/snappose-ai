@@ -65,10 +65,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final textTheme = theme.textTheme;
 
     return Scaffold(
-      backgroundColor: AppColors.lightBackground,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(
@@ -81,7 +82,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               Text(
                 'Profile',
                 style: textTheme.headlineMedium?.copyWith(
-                  color: AppColors.lightTextPrimary,
+                  color: scheme.onSurface,
                 ),
               ),
               const SizedBox(height: AppSpacing.md),
@@ -117,9 +118,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       children: [
                         Text(
                           'Theme Mode',
-                          style: AppTypography.bodyMd(
-                            color: AppColors.lightTextPrimary,
-                          ),
+                          style: AppTypography.bodyMd(color: scheme.onSurface),
                         ),
                         const SizedBox(height: AppSpacing.sm),
                         SizedBox(
@@ -203,8 +202,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   _SettingsRow(
                     icon: Icons.delete_outline_rounded,
                     label: 'Delete account and data',
-                    labelColor: Theme.of(context).colorScheme.error,
-                    iconColor: Theme.of(context).colorScheme.error,
+                    labelColor: scheme.error,
+                    iconColor: scheme.error,
                     onTap: () {},
                   ),
                 ],
@@ -245,11 +244,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
 class _ProfileHeaderCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(AppSpacing.md),
       decoration: BoxDecoration(
-        color: AppColors.lightSurface,
+        color: scheme.surfaceContainerLow,
         borderRadius: AppSpacing.roundedCard,
       ),
       child: Row(
@@ -270,13 +271,13 @@ class _ProfileHeaderCard extends StatelessWidget {
                 Text(
                   'Memoona Bibi',
                   style: Theme.of(context).textTheme.titleLarge
-                      ?.copyWith(color: AppColors.lightTextPrimary),
+                      ?.copyWith(color: scheme.onSurface),
                 ),
                 const SizedBox(height: AppSpacing.xs),
                 Text(
                   _profileEmail,
                   style: AppTypography.bodyMd(
-                    color: AppColors.lightTextPrimary.withValues(alpha: 0.7),
+                    color: scheme.onSurface.withValues(alpha: 0.7),
                   ),
                 ),
               ],
@@ -295,12 +296,11 @@ class _SectionTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-      child: Text(
-        label,
-        style: AppTypography.labelMd(color: AppColors.lightTextPrimary),
-      ),
+      child: Text(label, style: AppTypography.labelMd(color: scheme.onSurface)),
     );
   }
 }
@@ -312,17 +312,18 @@ class _SettingsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
     final items = <Widget>[];
     for (var i = 0; i < children.length; i++) {
       items.add(children[i]);
       if (i < children.length - 1) {
-        items.add(const Divider(height: 1, color: AppColors.lightDivider));
+        items.add(Divider(height: 1, color: scheme.outlineVariant));
       }
     }
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        color: AppColors.lightSurface,
+        color: scheme.surfaceContainerLow,
         borderRadius: AppSpacing.roundedCard,
       ),
       child: Column(children: items),
@@ -353,6 +354,8 @@ class _SettingsRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+
     return InkWell(
       onTap: onTap,
       child: Padding(
@@ -362,7 +365,7 @@ class _SettingsRow extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Icon(icon, color: iconColor ?? AppColors.lightTextPrimary),
+            Icon(icon, color: iconColor ?? scheme.onSurface),
             const SizedBox(width: AppSpacing.md),
             Expanded(
               child: Column(
@@ -371,16 +374,14 @@ class _SettingsRow extends StatelessWidget {
                   Text(
                     label,
                     style: AppTypography.bodyMd(
-                      color: labelColor ?? AppColors.lightTextPrimary,
+                      color: labelColor ?? scheme.onSurface,
                     ),
                   ),
                   if (subtitle != null)
                     Text(
                       subtitle!,
                       style: AppTypography.labelMd(
-                        color: AppColors.lightTextPrimary.withValues(
-                          alpha: 0.6,
-                        ),
+                        color: scheme.onSurface.withValues(alpha: 0.6),
                       ),
                     ),
                 ],
@@ -390,7 +391,7 @@ class _SettingsRow extends StatelessWidget {
               Text(
                 value!,
                 style: AppTypography.bodyMd(
-                  color: AppColors.lightTextPrimary.withValues(alpha: 0.6),
+                  color: scheme.onSurface.withValues(alpha: 0.6),
                 ),
               ),
             if (trailing != null)
@@ -398,7 +399,7 @@ class _SettingsRow extends StatelessWidget {
             else if (onTap != null)
               Icon(
                 Icons.chevron_right_rounded,
-                color: AppColors.lightTextPrimary.withValues(alpha: 0.6),
+                color: scheme.onSurface.withValues(alpha: 0.6),
               ),
           ],
         ),
